@@ -2332,6 +2332,74 @@
         }
       ],
       "issues": []
+    },
+    {
+      "attempted_at": "2026-12-09T21:07:03Z",
+      "status": "healthy",
+      "notices": 114,
+      "sources": [
+        {
+          "id": "zju-ai-admissions",
+          "status": "ok",
+          "count": 15,
+          "last_success_at": "2026-12-09T21:07:49Z"
+        },
+        {
+          "id": "zju-cs-search",
+          "status": "partial",
+          "count": 10,
+          "last_success_at": "2026-12-09T21:07:35Z"
+        },
+        {
+          "id": "zju-software-search",
+          "status": "partial",
+          "count": 10,
+          "last_success_at": "2026-12-09T21:07:35Z"
+        },
+        {
+          "id": "zju-scholarships-search",
+          "status": "partial",
+          "count": 10,
+          "last_success_at": "2026-12-09T21:07:35Z"
+        },
+        {
+          "id": "zju-mse-student",
+          "status": "ok",
+          "count": 20,
+          "last_success_at": "2026-12-09T21:07:35Z"
+        },
+        {
+          "id": "zju-history-aid",
+          "status": "ok",
+          "count": 14,
+          "last_success_at": "2026-12-09T21:07:35Z"
+        },
+        {
+          "id": "zju-engineering-aid",
+          "status": "partial",
+          "count": 6,
+          "last_success_at": "2026-12-09T21:07:35Z"
+        },
+        {
+          "id": "mit-hst-bulletin",
+          "status": "partial",
+          "count": 15,
+          "last_success_at": "2026-12-09T21:07:35Z"
+        },
+        {
+          "id": "mit-oge-funding",
+          "status": "partial",
+          "count": 5,
+          "last_success_at": "2026-12-09T21:07:35Z"
+        },
+        {
+          "id": "tsinghua-sigs-admissions",
+          "status": "partial",
+          "count": 9,
+          "last_success_at": "2026-12-09T21:07:35Z"
+        }
+      ],
+      "issues": []
     }
   ]
 }
