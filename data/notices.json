@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "checked_at": "2026-12-11T05:55:49Z",
+  "checked_at": "2026-12-11T23:36:50Z",
   "timezone": "Asia/Shanghai",
   "sources": [
     {
       "id": "zju-ai-admissions",
       "name": "浙江大学人工智能学院 · 招生通知",
       "url": "https://ai.zju.edu.cn/zstz/list1.htm",
-      "last_checked_at": "2026-12-11T05:55:49Z",
+      "last_checked_at": "2026-12-11T23:36:50Z",
       "status": "ok",
       "count": 15,
-      "last_success_at": "2026-12-11T05:55:49Z"
+      "last_success_at": "2026-12-11T23:36:50Z"
     },
     {
       "id": "zju-cs-search",
@@ -23,8 +23,8 @@
       "status": "partial",
       "note": "浙江大学校级搜索提供的部分结果，不代表学院全部通知",
       "count": 10,
-      "last_checked_at": "2026-12-11T05:55:14Z",
-      "last_success_at": "2026-12-11T05:55:14Z"
+      "last_checked_at": "2026-12-11T23:36:36Z",
+      "last_success_at": "2026-12-11T23:36:36Z"
     },
     {
       "id": "zju-software-search",
@@ -37,8 +37,8 @@
       "status": "partial",
       "note": "浙江大学校级搜索提供的部分结果，不代表学院全部通知",
       "count": 10,
-      "last_checked_at": "2026-12-11T05:55:14Z",
-      "last_success_at": "2026-12-11T05:55:14Z"
+      "last_checked_at": "2026-12-11T23:36:36Z",
+      "last_success_at": "2026-12-11T23:36:36Z"
     },
     {
       "id": "zju-scholarships-search",
@@ -51,8 +51,8 @@
       "status": "partial",
       "note": "仅是校级公开关键词搜索的部分结果，并非全校奖助公告清单",
       "count": 10,
-      "last_checked_at": "2026-12-11T05:55:14Z",
-      "last_success_at": "2026-12-11T05:55:14Z"
+      "last_checked_at": "2026-12-11T23:36:36Z",
+      "last_success_at": "2026-12-11T23:36:36Z"
     },
     {
       "id": "zju-mse-student",
@@ -65,8 +65,8 @@
       "status": "ok",
       "note": "学院公开学生事务栏目",
       "count": 20,
-      "last_checked_at": "2026-12-11T05:55:14Z",
-      "last_success_at": "2026-12-11T05:55:14Z"
+      "last_checked_at": "2026-12-11T23:36:36Z",
+      "last_success_at": "2026-12-11T23:36:36Z"
     },
     {
       "id": "zju-history-aid",
@@ -79,8 +79,8 @@
       "status": "ok",
       "note": "只覆盖历史学院公开学生资助栏目，不能代表全校奖学金",
       "count": 14,
-      "last_checked_at": "2026-12-11T05:55:14Z",
-      "last_success_at": "2026-12-11T05:55:14Z"
+      "last_checked_at": "2026-12-11T23:36:36Z",
+      "last_success_at": "2026-12-11T23:36:36Z"
     },
     {
       "id": "zju-engineering-aid",
@@ -93,8 +93,8 @@
       "status": "partial",
       "note": "从工程师学院公开学生工作栏目仅筛选标题含奖助关键词的通知",
       "count": 6,
-      "last_checked_at": "2026-12-11T05:55:14Z",
-      "last_success_at": "2026-12-11T05:55:14Z"
+      "last_checked_at": "2026-12-11T23:36:36Z",
+      "last_success_at": "2026-12-11T23:36:36Z"
     },
     {
       "id": "mit-hst-bulletin",
@@ -104,11 +104,11 @@
       "department_id": "mit-hst",
       "department": "Harvard-MIT Health Sciences and Technology",
       "timezone": "America/New_York",
-      "status": "error",
+      "status": "partial",
       "note": "Only recent dated issues from the public HST archive; individual opportunities require opening the original newsletter.",
       "count": 15,
-      "last_checked_at": "2026-12-11T05:55:14Z",
-      "last_success_at": "2026-12-10T10:27:55Z"
+      "last_checked_at": "2026-12-11T23:36:36Z",
+      "last_success_at": "2026-12-11T23:36:36Z"
     },
     {
       "id": "mit-oge-funding",
@@ -121,8 +121,8 @@
       "status": "partial",
       "note": "Public funding reference pages; no publication date or open-application status is assumed.",
       "count": 5,
-      "last_checked_at": "2026-12-11T05:55:14Z",
-      "last_success_at": "2026-12-11T05:55:14Z"
+      "last_checked_at": "2026-12-11T23:36:36Z",
+      "last_success_at": "2026-12-11T23:36:36Z"
     },
     {
       "id": "tsinghua-sigs-admissions",
@@ -135,11 +135,31 @@
       "status": "partial",
       "note": "Only the recent public admissions list, not all Tsinghua departments.",
       "count": 9,
-      "last_checked_at": "2026-12-11T05:55:14Z",
-      "last_success_at": "2026-12-11T05:55:14Z"
+      "last_checked_at": "2026-12-11T23:36:36Z",
+      "last_success_at": "2026-12-11T23:36:36Z"
     }
   ],
   "notices": [
+    {
+      "id": "39d1f635044cfbc8",
+      "url": "https://hst.mit.edu/news-events/twihst/volume-28-number-12",
+      "title": "TWiHST · December 11, 2026 - Volume 28, Number 12",
+      "school": "MIT",
+      "department": "Harvard-MIT Health Sciences and Technology",
+      "department_id": "mit-hst",
+      "source_id": "mit-hst-bulletin",
+      "category": "通知",
+      "topics": [],
+      "published_at": "2026-12-11",
+      "date_inferred": false,
+      "timezone": "America/New_York",
+      "excerpt": "仅提供学校公开原文入口；申请日期与适用条件须核对原文。",
+      "content": "",
+      "attachments": [],
+      "date_candidates": [],
+      "date_events": [],
+      "personal_list": false
+    },
     {
       "id": "c9177c7c307756f7",
       "url": "https://mse.zju.edu.cn/2026/1209/c51031a3236757/page.htm",
@@ -236,8 +256,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "1f477e51f8ecc8f9",
@@ -571,8 +590,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "df852cea94509548",
@@ -746,8 +764,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "0afe2834005c79c0",
@@ -849,8 +866,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "7cc8a190b251c403",
@@ -890,8 +906,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "eaa1b97b3567aab8",
@@ -944,8 +959,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "723a3c8ae0d161ee",
@@ -1171,8 +1185,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "454a33c4ed24bc09",
@@ -1234,8 +1247,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "cde7e60c6e13ec9e",
@@ -1255,8 +1267,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "f2693ca5b5988243",
@@ -1314,8 +1325,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "eab0b146a511f3c4",
@@ -1628,8 +1638,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "003cb4361bca6f3c",
@@ -1689,8 +1698,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "c95aa34339d6155b",
@@ -1768,8 +1776,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "440c79d337e77c6b",
@@ -1807,8 +1814,7 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false,
-      "stale": true
+      "personal_list": false
     },
     {
       "id": "ca150658efe5ea21",
@@ -1956,27 +1962,6 @@
       "attachments": [],
       "date_candidates": [],
       "personal_list": false
-    },
-    {
-      "id": "31a5c0c3fec6e0a7",
-      "url": "https://hst.mit.edu/news-events/twihst/volume-27-number-39",
-      "title": "TWiHST · July 24, 2026 - Volume 27, Number 39",
-      "school": "MIT",
-      "department": "Harvard-MIT Health Sciences and Technology",
-      "department_id": "mit-hst",
-      "source_id": "mit-hst-bulletin",
-      "category": "通知",
-      "topics": [],
-      "published_at": "2026-07-24",
-      "date_inferred": false,
-      "timezone": "America/New_York",
-      "excerpt": "仅提供学校公开原文入口；申请日期与适用条件须核对原文。",
-      "content": "",
-      "attachments": [],
-      "date_candidates": [],
-      "date_events": [],
-      "personal_list": false,
-      "stale": true
     },
     {
       "id": "a1bdeaac8a2572bf",
@@ -2340,6 +2325,24 @@
       "personal_list": false
     },
     {
+      "id": "58e4ced21738091d",
+      "url": "http://www.cst.zju.edu.cn/2026/0521/c36224a3164962/page.htm",
+      "title": "关于公布软件学院 2026年研究生“五好”导学团队的通知",
+      "school": "浙江大学",
+      "department": "软件学院",
+      "department_id": "zju-software",
+      "source_id": "zju-software-search",
+      "category": "通知",
+      "topics": [],
+      "published_at": "2026-05-21",
+      "date_inferred": false,
+      "excerpt": "仅提供官方标题与原文入口；请打开学校官网核对要求。",
+      "content": "",
+      "attachments": [],
+      "date_candidates": [],
+      "personal_list": false
+    },
+    {
       "id": "47dd00a65bd4e46b",
       "url": "http://www.cs.zju.edu.cn/csen/2026/0513/c27006a3162028/page.htm",
       "title": "计算机科学与技术学院 2026年面向港澳台地区研究生招生复试录取方案",
@@ -2376,24 +2379,6 @@
       "attachments": [],
       "date_candidates": [],
       "personal_list": false
-    },
-    {
-      "id": "dfac4d3821a59974",
-      "url": "http://www.cst.zju.edu.cn/2026/0413/c32178a3150773/page.htm",
-      "title": "关于浙江大学软件学院 2026年拟录取研究生政审、调档和党团组织关系转接等工作的通知",
-      "school": "浙江大学",
-      "department": "软件学院",
-      "department_id": "zju-software",
-      "source_id": "zju-software-search",
-      "category": "通知",
-      "topics": [],
-      "published_at": "2026-04-13",
-      "date_inferred": false,
-      "excerpt": "仅提供官方标题与原文入口；请打开学校官网核对要求。",
-      "content": "",
-      "attachments": [],
-      "date_candidates": [],
-      "personal_list": true
     },
     {
       "id": "c5fc061e447d00c5",
@@ -2726,28 +2711,15 @@
       "personal_list": false
     }
   ],
-  "errors": [
-    "mit-hst-bulletin: URLError: <urlopen error timed out>"
-  ],
+  "errors": [],
   "limitations": [
     "人工智能学院有直接公开通知流，计算机学院、软件学院与校级奖学金仅为校级关键词搜索的部分结果；不能宣称完整覆盖。",
     "日期为规则抽取候选，需结合官方原文核对适用报名类别。",
     "无须登录的公开网页可能改版、暂时不可用或撤稿。"
   ],
   "health": {
-    "status": "degraded",
-    "assessed_at": "2026-12-11T05:54:33Z",
-    "issues": [
-      {
-        "code": "source_read_failed",
-        "source_id": "mit-hst-bulletin",
-        "severity": "warning"
-      },
-      {
-        "code": "collector_reported_errors",
-        "source_id": "*",
-        "severity": "warning"
-      }
-    ]
+    "status": "healthy",
+    "assessed_at": "2026-12-11T23:36:03Z",
+    "issues": []
   }
 }
