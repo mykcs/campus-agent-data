@@ -4366,6 +4366,90 @@
           "severity": "warning"
         }
       ]
+    },
+    {
+      "attempted_at": "2026-12-20T20:06:40Z",
+      "status": "degraded",
+      "notices": 114,
+      "sources": [
+        {
+          "id": "zju-ai-admissions",
+          "status": "ok",
+          "count": 15,
+          "last_success_at": "2026-12-20T20:07:58Z"
+        },
+        {
+          "id": "zju-cs-search",
+          "status": "partial",
+          "count": 10,
+          "last_success_at": "2026-12-20T20:07:19Z"
+        },
+        {
+          "id": "zju-software-search",
+          "status": "partial",
+          "count": 10,
+          "last_success_at": "2026-12-20T20:07:19Z"
+        },
+        {
+          "id": "zju-scholarships-search",
+          "status": "partial",
+          "count": 10,
+          "last_success_at": "2026-12-20T20:07:19Z"
+        },
+        {
+          "id": "zju-mse-student",
+          "status": "ok",
+          "count": 20,
+          "last_success_at": "2026-12-20T20:07:19Z"
+        },
+        {
+          "id": "zju-history-aid",
+          "status": "ok",
+          "count": 14,
+          "last_success_at": "2026-12-20T20:07:19Z"
+        },
+        {
+          "id": "zju-engineering-aid",
+          "status": "partial",
+          "count": 6,
+          "last_success_at": "2026-12-20T20:07:19Z"
+        },
+        {
+          "id": "mit-hst-bulletin",
+          "status": "error",
+          "count": 15,
+          "last_success_at": "2026-12-20T14:38:18Z"
+        },
+        {
+          "id": "mit-oge-funding",
+          "status": "error",
+          "count": 5,
+          "last_success_at": "2026-12-16T05:59:00Z"
+        },
+        {
+          "id": "tsinghua-sigs-admissions",
+          "status": "partial",
+          "count": 9,
+          "last_success_at": "2026-12-20T20:07:19Z"
+        }
+      ],
+      "issues": [
+        {
+          "code": "source_read_failed",
+          "source_id": "mit-hst-bulletin",
+          "severity": "warning"
+        },
+        {
+          "code": "source_read_failed",
+          "source_id": "mit-oge-funding",
+          "severity": "warning"
+        },
+        {
+          "code": "collector_reported_errors",
+          "source_id": "*",
+          "severity": "warning"
+        }
+      ]
     }
   ]
 }
