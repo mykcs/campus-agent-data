@@ -1,16 +1,16 @@
 {
   "version": 2,
-  "checked_at": "2026-12-26T13:11:52Z",
+  "checked_at": "2026-12-26T18:54:18Z",
   "timezone": "Asia/Shanghai",
   "sources": [
     {
       "id": "zju-ai-admissions",
       "name": "浙江大学人工智能学院 · 招生通知",
       "url": "https://ai.zju.edu.cn/zstz/list1.htm",
-      "last_checked_at": "2026-12-26T13:11:52Z",
+      "last_checked_at": "2026-12-26T18:54:18Z",
       "status": "ok",
       "count": 16,
-      "last_success_at": "2026-12-26T13:11:52Z"
+      "last_success_at": "2026-12-26T18:54:18Z"
     },
     {
       "id": "zju-cs-search",
@@ -23,8 +23,8 @@
       "status": "partial",
       "note": "浙江大学校级搜索提供的部分结果，不代表学院全部通知",
       "count": 10,
-      "last_checked_at": "2026-12-26T13:11:39Z",
-      "last_success_at": "2026-12-26T13:11:39Z"
+      "last_checked_at": "2026-12-26T18:54:01Z",
+      "last_success_at": "2026-12-26T18:54:01Z"
     },
     {
       "id": "zju-software-search",
@@ -37,8 +37,8 @@
       "status": "partial",
       "note": "浙江大学校级搜索提供的部分结果，不代表学院全部通知",
       "count": 10,
-      "last_checked_at": "2026-12-26T13:11:39Z",
-      "last_success_at": "2026-12-26T13:11:39Z"
+      "last_checked_at": "2026-12-26T18:54:01Z",
+      "last_success_at": "2026-12-26T18:54:01Z"
     },
     {
       "id": "zju-scholarships-search",
@@ -51,8 +51,8 @@
       "status": "partial",
       "note": "仅是校级公开关键词搜索的部分结果，并非全校奖助公告清单",
       "count": 10,
-      "last_checked_at": "2026-12-26T13:11:39Z",
-      "last_success_at": "2026-12-26T13:11:39Z"
+      "last_checked_at": "2026-12-26T18:54:01Z",
+      "last_success_at": "2026-12-26T18:54:01Z"
     },
     {
       "id": "zju-mse-student",
@@ -65,8 +65,8 @@
       "status": "ok",
       "note": "学院公开学生事务栏目",
       "count": 20,
-      "last_checked_at": "2026-12-26T13:11:39Z",
-      "last_success_at": "2026-12-26T13:11:39Z"
+      "last_checked_at": "2026-12-26T18:54:01Z",
+      "last_success_at": "2026-12-26T18:54:01Z"
     },
     {
       "id": "zju-history-aid",
@@ -79,8 +79,8 @@
       "status": "ok",
       "note": "只覆盖历史学院公开学生资助栏目，不能代表全校奖学金",
       "count": 14,
-      "last_checked_at": "2026-12-26T13:11:39Z",
-      "last_success_at": "2026-12-26T13:11:39Z"
+      "last_checked_at": "2026-12-26T18:54:01Z",
+      "last_success_at": "2026-12-26T18:54:01Z"
     },
     {
       "id": "zju-engineering-aid",
@@ -93,8 +93,8 @@
       "status": "partial",
       "note": "从工程师学院公开学生工作栏目仅筛选标题含奖助关键词的通知",
       "count": 6,
-      "last_checked_at": "2026-12-26T13:11:39Z",
-      "last_success_at": "2026-12-26T13:11:39Z"
+      "last_checked_at": "2026-12-26T18:54:01Z",
+      "last_success_at": "2026-12-26T18:54:01Z"
     },
     {
       "id": "mit-hst-bulletin",
@@ -107,8 +107,8 @@
       "status": "partial",
       "note": "Only recent dated issues from the public HST archive; individual opportunities require opening the original newsletter.",
       "count": 15,
-      "last_checked_at": "2026-12-26T13:11:39Z",
-      "last_success_at": "2026-12-26T13:11:39Z"
+      "last_checked_at": "2026-12-26T18:54:01Z",
+      "last_success_at": "2026-12-26T18:54:01Z"
     },
     {
       "id": "mit-oge-funding",
@@ -121,7 +121,7 @@
       "status": "error",
       "note": "Public funding reference pages; no publication date or open-application status is assumed.",
       "count": 5,
-      "last_checked_at": "2026-12-26T13:11:39Z",
+      "last_checked_at": "2026-12-26T18:54:01Z",
       "last_success_at": "2026-12-16T05:59:00Z"
     },
     {
@@ -132,10 +132,10 @@
       "department_id": "tsinghua-sigs",
       "department": "深圳国际研究生院",
       "timezone": "Asia/Singapore",
-      "status": "partial",
+      "status": "error",
       "note": "Only the recent public admissions list, not all Tsinghua departments.",
       "count": 9,
-      "last_checked_at": "2026-12-26T13:11:39Z",
+      "last_checked_at": "2026-12-26T18:54:01Z",
       "last_success_at": "2026-12-26T13:11:39Z"
     }
   ],
@@ -357,7 +357,8 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false
+      "personal_list": false,
+      "stale": true
     },
     {
       "id": "7aaae83db57acbfa",
@@ -847,7 +848,8 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false
+      "personal_list": false,
+      "stale": true
     },
     {
       "id": "f46d219003bd10d8",
@@ -1268,7 +1270,8 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false
+      "personal_list": false,
+      "stale": true
     },
     {
       "id": "b5c741411b81a51b",
@@ -1877,7 +1880,8 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false
+      "personal_list": false,
+      "stale": true
     },
     {
       "id": "b311db2c2c8a098a",
@@ -1899,7 +1903,8 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false
+      "personal_list": false,
+      "stale": true
     },
     {
       "id": "9426ad5c8313e44f",
@@ -2094,7 +2099,8 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false
+      "personal_list": false,
+      "stale": true
     },
     {
       "id": "9388dcb69ebea15c",
@@ -2116,7 +2122,8 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false
+      "personal_list": false,
+      "stale": true
     },
     {
       "id": "a82121da1de6f812",
@@ -2138,7 +2145,8 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false
+      "personal_list": false,
+      "stale": true
     },
     {
       "id": "2ce2a6c7703d67c0",
@@ -2441,7 +2449,8 @@
       "attachments": [],
       "date_candidates": [],
       "date_events": [],
-      "personal_list": false
+      "personal_list": false,
+      "stale": true
     },
     {
       "id": "b4c9b3764d1c0b35",
@@ -2738,7 +2747,8 @@
     }
   ],
   "errors": [
-    "mit-oge-funding: HTTPError: HTTP Error 403: Forbidden"
+    "mit-oge-funding: HTTPError: HTTP Error 403: Forbidden",
+    "tsinghua-sigs-admissions: ValueError: No verified public article URLs in this source"
   ],
   "limitations": [
     "人工智能学院有直接公开通知流，计算机学院、软件学院与校级奖学金仅为校级关键词搜索的部分结果；不能宣称完整覆盖。",
@@ -2747,11 +2757,16 @@
   ],
   "health": {
     "status": "degraded",
-    "assessed_at": "2026-12-26T13:11:05Z",
+    "assessed_at": "2026-12-26T18:53:23Z",
     "issues": [
       {
         "code": "source_read_failed",
         "source_id": "mit-oge-funding",
+        "severity": "warning"
+      },
+      {
+        "code": "source_read_failed",
+        "source_id": "tsinghua-sigs-admissions",
         "severity": "warning"
       },
       {
