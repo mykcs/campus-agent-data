@@ -1,16 +1,17 @@
 {
   "version": 2,
-  "checked_at": "2026-12-27T13:24:45Z",
+  "checked_at": "2026-12-27T17:36:18Z",
   "timezone": "Asia/Shanghai",
   "sources": [
     {
       "id": "zju-ai-admissions",
       "name": "浙江大学人工智能学院 · 招生通知",
       "url": "https://ai.zju.edu.cn/zstz/list1.htm",
-      "last_checked_at": "2026-12-27T13:24:45Z",
+      "last_checked_at": "2026-12-27T17:36:18Z",
+      "critical": true,
       "status": "ok",
       "count": 16,
-      "last_success_at": "2026-12-27T13:24:45Z"
+      "last_success_at": "2026-12-27T17:36:18Z"
     },
     {
       "id": "zju-cs-search",
@@ -20,11 +21,12 @@
       "department_id": "zju-cs",
       "department": "计算机学院 · 校级公开搜索",
       "timezone": "Asia/Singapore",
+      "critical": true,
       "status": "partial",
       "note": "浙江大学校级搜索提供的部分结果，不代表学院全部通知",
       "count": 10,
-      "last_checked_at": "2026-12-27T13:24:27Z",
-      "last_success_at": "2026-12-27T13:24:27Z"
+      "last_checked_at": "2026-12-27T17:36:01Z",
+      "last_success_at": "2026-12-27T17:36:01Z"
     },
     {
       "id": "zju-software-search",
@@ -34,11 +36,12 @@
       "department_id": "zju-software",
       "department": "软件学院 · 校级公开搜索",
       "timezone": "Asia/Singapore",
+      "critical": true,
       "status": "partial",
       "note": "浙江大学校级搜索提供的部分结果，不代表学院全部通知",
       "count": 10,
-      "last_checked_at": "2026-12-27T13:24:27Z",
-      "last_success_at": "2026-12-27T13:24:27Z"
+      "last_checked_at": "2026-12-27T17:36:01Z",
+      "last_success_at": "2026-12-27T17:36:01Z"
     },
     {
       "id": "zju-scholarships-search",
@@ -48,11 +51,12 @@
       "department_id": "zju-other",
       "department": "全校奖学金 · 校级公开搜索",
       "timezone": "Asia/Singapore",
+      "critical": true,
       "status": "partial",
       "note": "仅是校级公开关键词搜索的部分结果，并非全校奖助公告清单",
       "count": 10,
-      "last_checked_at": "2026-12-27T13:24:27Z",
-      "last_success_at": "2026-12-27T13:24:27Z"
+      "last_checked_at": "2026-12-27T17:36:01Z",
+      "last_success_at": "2026-12-27T17:36:01Z"
     },
     {
       "id": "zju-mse-student",
@@ -62,11 +66,12 @@
       "department_id": "zju-mse",
       "department": "材料学院 · 公开学生事务",
       "timezone": "Asia/Singapore",
+      "critical": true,
       "status": "ok",
       "note": "学院公开学生事务栏目",
       "count": 20,
-      "last_checked_at": "2026-12-27T13:24:27Z",
-      "last_success_at": "2026-12-27T13:24:27Z"
+      "last_checked_at": "2026-12-27T17:36:01Z",
+      "last_success_at": "2026-12-27T17:36:01Z"
     },
     {
       "id": "zju-history-aid",
@@ -76,11 +81,12 @@
       "department_id": "zju-history",
       "department": "历史学院",
       "timezone": "Asia/Singapore",
+      "critical": true,
       "status": "ok",
       "note": "只覆盖历史学院公开学生资助栏目，不能代表全校奖学金",
       "count": 14,
-      "last_checked_at": "2026-12-27T13:24:27Z",
-      "last_success_at": "2026-12-27T13:24:27Z"
+      "last_checked_at": "2026-12-27T17:36:01Z",
+      "last_success_at": "2026-12-27T17:36:01Z"
     },
     {
       "id": "zju-engineering-aid",
@@ -90,11 +96,12 @@
       "department_id": "zju-engineering",
       "department": "工程师学院",
       "timezone": "Asia/Singapore",
+      "critical": true,
       "status": "partial",
       "note": "从工程师学院公开学生工作栏目仅筛选标题含奖助关键词的通知",
       "count": 6,
-      "last_checked_at": "2026-12-27T13:24:27Z",
-      "last_success_at": "2026-12-27T13:24:27Z"
+      "last_checked_at": "2026-12-27T17:36:01Z",
+      "last_success_at": "2026-12-27T17:36:01Z"
     },
     {
       "id": "mit-hst-bulletin",
@@ -104,11 +111,12 @@
       "department_id": "mit-hst",
       "department": "Harvard-MIT Health Sciences and Technology",
       "timezone": "America/New_York",
+      "critical": false,
       "status": "partial",
       "note": "Only recent dated issues from the public HST archive; individual opportunities require opening the original newsletter.",
       "count": 15,
-      "last_checked_at": "2026-12-27T13:24:27Z",
-      "last_success_at": "2026-12-27T13:24:27Z"
+      "last_checked_at": "2026-12-27T17:36:01Z",
+      "last_success_at": "2026-12-27T17:36:01Z"
     },
     {
       "id": "mit-oge-funding",
@@ -118,11 +126,13 @@
       "department_id": "mit-oge",
       "department": "Office of Graduate Education",
       "timezone": "America/New_York",
+      "critical": false,
       "status": "error",
       "note": "Public funding reference pages; no publication date or open-application status is assumed.",
       "count": 5,
-      "last_checked_at": "2026-12-27T13:24:27Z",
-      "last_success_at": "2026-12-16T05:59:00Z"
+      "last_checked_at": "2026-12-27T17:36:01Z",
+      "last_success_at": "2026-12-16T05:59:00Z",
+      "last_error_code": "http_403"
     },
     {
       "id": "tsinghua-sigs-admissions",
@@ -132,11 +142,12 @@
       "department_id": "tsinghua-sigs",
       "department": "深圳国际研究生院",
       "timezone": "Asia/Singapore",
+      "critical": false,
       "status": "partial",
       "note": "Only the recent public admissions list, not all Tsinghua departments.",
       "count": 9,
-      "last_checked_at": "2026-12-27T13:24:27Z",
-      "last_success_at": "2026-12-27T13:24:27Z"
+      "last_checked_at": "2026-12-27T17:36:01Z",
+      "last_success_at": "2026-12-27T17:36:01Z"
     }
   ],
   "notices": [
@@ -2747,17 +2758,20 @@
   ],
   "health": {
     "status": "degraded",
-    "assessed_at": "2026-12-27T13:23:49Z",
+    "blocking": false,
+    "assessed_at": "2026-12-27T17:35:25Z",
     "issues": [
       {
         "code": "source_read_failed",
         "source_id": "mit-oge-funding",
-        "severity": "warning"
+        "severity": "warning",
+        "blocking": false
       },
       {
         "code": "collector_reported_errors",
         "source_id": "*",
-        "severity": "warning"
+        "severity": "warning",
+        "blocking": false
       }
     ]
   }
