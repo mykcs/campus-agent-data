@@ -220,6 +220,7 @@ def collect(previous: dict | None = None, delay: float = 0.6) -> dict:
             "name": "浙江大学人工智能学院 · 招生通知",
             "url": SOURCE_URL,
             "last_checked_at": checked_at,
+            "critical": True,
             "status": "degraded" if ai_errors else "ok",
             "count": sum(x.get("source_id")==SOURCE_ID for x in notices),
             "last_success_at": checked_at if not ai_errors else next((s.get("last_success_at") for s in (previous or {}).get("sources",[]) if s.get("id")==SOURCE_ID),None),
@@ -255,21 +256,25 @@ def main() -> int:
         # Keep last good notices snapshot untouched on total failure.
         evaluated = {
             "status": "failed",
-            "issues": [{"code": "collector_aborted", "source_id": "*", "severity": "fatal"}],
+            "blocking": True,
+            "issues": [{"code": "collector_aborted", "source_id": "*", "severity": "fatal", "blocking": True}],
         }
         snapshot = None
         # Do not store the exception/URLs in the public health receipt.
         print(json.dumps({"status": "failed", "code": "collector_aborted",
                           "exception_type": type(exc).__name__}), file=sys.stderr)
 
+    blocking = bool(evaluated.get("blocking", True))
     append_receipt(checks_path, receipt(
-        evaluated["status"], current=snapshot, issues=evaluated["issues"], attempted_at=checked_at
+        evaluated["status"], current=snapshot, issues=evaluated["issues"],
+        attempted_at=checked_at, blocking=blocking,
     ))
     if snapshot is not None and evaluated["status"] != "failed":
-        # Partial-source failure: publish source-level errors and last-known-good
-        # records, then let CI fail after committing the truthful receipt.
+        # Publish truthful source-level status and last-known-good records.
+        # A single optional-source failure is visible as degraded but does not
+        # block CI; critical-source degradation and overall failure exit nonzero.
         snapshot["health"] = {
-            "status": evaluated["status"], "assessed_at": checked_at,
+            "status": evaluated["status"], "blocking": blocking, "assessed_at": checked_at,
             "issues": evaluated["issues"][:25]
         }
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -278,11 +283,12 @@ def main() -> int:
         temp.replace(out)
     print(json.dumps({
         "status": evaluated["status"],
+        "blocking": blocking,
         "notice_count": len(snapshot["notices"]) if snapshot else None,
         "issue_codes": [issue["code"] for issue in evaluated["issues"]],
         "checked_at": checked_at,
     }, ensure_ascii=False))
-    return 0 if evaluated["status"] == "healthy" else 2
+    return 0 if evaluated["status"] != "failed" and not blocking else 2
 
 if __name__ == "__main__":
     sys.exit(main())

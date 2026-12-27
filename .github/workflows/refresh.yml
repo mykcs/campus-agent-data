@@ -48,13 +48,13 @@ jobs:
             git commit -m "data: refresh public notices and health receipt"
             git push
           fi
-      - name: Fail if public-source collection degraded or aborted
+      - name: Fail if public-source collection is blocked or aborted
         if: always()
         env:
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}
         run: |
           echo "Collector outcome: $COLLECT_OUTCOME"
           if [ "$COLLECT_OUTCOME" != "success" ]; then
-            echo "::error::Public source collection failed or degraded; inspect health-checks.json"
+            echo "::error::Public source collection is blocked (critical source, overall failure); inspect health-checks.json"
             exit 1
           fi

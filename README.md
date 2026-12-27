@@ -43,19 +43,37 @@ independent ideas; they should not be conflated:
   underlying public search covers only some notices, not that it failed.
 - **degraded/error**: a source failed or data quality is suspicious; the
   published notice snapshot retains last-known-good rows where available and
-  includes per-source failure status. The collector exits nonzero.
+  includes per-source failure status. Failed rows keep `stale: true`, the
+  source keeps its last `last_success_at`, and a stable allowlisted
+  `last_error_code` (for example `http_403` or `timeout`, never the raw URL or
+  request text) records the failure reason.
 - **fatal** (for example, a major unexplained count drop, duplicate identities,
   or an aborted complete collection): the previous `data/notices.json` remains
   unchanged. The failed attempt is recorded in `data/health-checks.json`.
 
+Sources declared with `critical: false` are the optional partial-coverage
+feeds (the three MIT/Tsinghua reference sources). If only an optional source
+fails, the snapshot and receipt still record `status: degraded` with
+`blocking: false`, per-source `status: error`, `stale: true` rows and the
+failure code; the data is kept truthful instead of claiming recovery. The
+collector exits `0` only for that non-blocking optional-source degradation,
+so one blocked external site no longer turns every scheduled run red. Any
+ZJU/critical source failure, unattributed collector error, fatal data-quality
+issue or aborted collection remains `blocking: true` and exits `2`. A source
+missing `critical` defaults to critical (fail closed), including older
+snapshots and receipts.
+
 The refresh workflow deliberately **commits the truthful health receipt
-before failing the job** on a degraded collection. A green run means the
-run's collector checks passed, not that every configured public feed is
-complete or that the cron ran on schedule.
+before failing the job** on a blocking degraded collection. A green run means
+the collector found no blocking failure, not that every configured optional
+feed is complete or that the cron ran on schedule.
 
 A separate read-only `health-watch.yml` checks both the last snapshot's
-`checked_at` and the last recorded attempt every three hours, failing when
-the record is more than six hours old or the latest attempt was unhealthy.
+`checked_at` and the last recorded attempt every three hours. It fails
+(`status: failed`, exit `2`) when the record is more than six hours old,
+timestamps are invalid/future, the latest receipt failed, or any critical
+source is unhealthy. Fresh optional-source-only degradation is reported as
+`status: degraded` with `source_degraded:<source-id>` codes while exiting `0`.
 It is **still scheduled by GitHub Actions**: if GitHub stops firing both cron
 workflows, neither can reliably notify users. This is a detection aid, not an
 external uptime guarantee or opt-in student push notification.
@@ -83,7 +101,16 @@ public health receipt.
 - [Harvard-MIT HST TWiHST archive](https://hst.mit.edu/news-events/twihst): up to 15 dated newsletter issues, partial coverage.
 - [MIT OGE fellowships](https://oge.mit.edu/fellowships/): five official funding reference links, no inferred publication date, current availability or deadline. Partial coverage.
 
-International sources use fixed HTTPS hosts and explicit link patterns; login/external redirects are rejected. Metadata only; no notice body copied. To independently verify a collector candidate in GitHub-hosted CI, manually dispatch `checks.yml` on that branch: it runs a public-source collection into temporary files without committing data.
+**Status 2026-12-27:** `oge.mit.edu` returns HTTP 403 with a "Just a moment..."
+challenge to this collector's plain public HTML request (both the fellowships
+page and the site homepage/sitemap). The repository does not bypass the
+challenge or increase request volume. The last known-good five reference rows
+are retained with `stale: true`; the source shows `status: error`,
+`last_success_at: 2026-12-16T05:59:00Z` and `last_error_code: http_403`, and
+the snapshot stays `degraded` (non-blocking, optional source) until an allowed
+official source succeeds again.
+
+International sources use fixed HTTPS hosts and explicit link patterns; login/external redirects are rejected. Metadata only; no notice body copied. They are optional partial-coverage feeds (`critical: false`), so their single-source failure is visible as degraded without blocking the core ZJU refresh or watchdog. To independently verify a collector candidate in GitHub-hosted CI, manually dispatch `checks.yml` on that branch: it runs a public-source collection into temporary files without committing data.
 
 ## Tsinghua public source
 

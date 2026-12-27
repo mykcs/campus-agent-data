@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Read-only watchdog: fail visibly if scheduled collection stopped or degraded.
+"""Read-only watchdog: fail visibly if scheduled collection stopped, became
+blocking-unhealthy, or a critical source is unhealthy.
 
-Independent of the collection job but still hosted by GitHub Actions. It is
-not an external uptime monitor and cannot guarantee notification delivery.
+A fresh receipt with only non-blocking optional-source degradation is printed
+as status "degraded" with source_degraded:<id> codes and exits 0. Independent
+of the collection job but still hosted by GitHub Actions. It is not an
+external uptime monitor and cannot guarantee notification delivery.
 """
 import argparse
 import json
@@ -11,9 +14,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 if __package__:
-    from .source_health import freshness_issues
+    from .source_health import freshness_assessment
 else:
-    from source_health import freshness_issues
+    from source_health import freshness_assessment
 
 
 def main() -> int:
@@ -31,17 +34,21 @@ def main() -> int:
             "exception_type": type(exc).__name__,
         }), file=sys.stderr)
         return 2
-    issues = freshness_issues(
+    assessment = freshness_assessment(
         snapshot, history, now=datetime.now(timezone.utc),
         max_age_hours=args.max_age_hours,
     )
     print(json.dumps({
-        "status": "healthy" if not issues else "failed",
-        "codes": issues,
+        "status": assessment["status"],
+        "codes": assessment["codes"],
+        "blocking_codes": assessment["blocking"],
+        "degraded_sources": assessment["degraded_sources"],
         "checked_at": snapshot.get("checked_at"),
         "most_recent_attempt_at": (history.get("checks") or [{}])[-1].get("attempted_at"),
     }))
-    return 0 if not issues else 2
+    # Optional-source degradation is visible in status/codes but does not fail
+    # the watchdog; stale/missing receipts, critical sources and global failures do.
+    return 0 if assessment["status"] in ("healthy", "degraded") else 2
 
 
 if __name__ == "__main__":

@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import hashlib
 import re
+import socket
 from datetime import datetime, timezone
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
@@ -210,6 +212,29 @@ def parse_source(html: str, config: dict) -> list[dict]:
         if len(items)>=20:break
     return items
 
+class EmptySourceError(ValueError):
+    """The public list was reachable but yielded no approved article links."""
+
+
+def failure_code(exc: BaseException) -> str:
+    """Return a small stable public code, never the raw exception or URL."""
+    if isinstance(exc, HTTPError):
+        code = getattr(exc, "code", None)
+        return f"http_{code}" if isinstance(code, int) and 100 <= code <= 599 else "http_error"
+    if isinstance(exc, (TimeoutError, socket.timeout)):
+        return "timeout"
+    if isinstance(exc, URLError):
+        reason = getattr(exc, "reason", None)
+        if isinstance(reason, (TimeoutError, socket.timeout)):
+            return "timeout"
+        return "network_error"
+    if isinstance(exc, EmptySourceError):
+        return "empty_source"
+    if isinstance(exc, ValueError):
+        return "invalid_response"
+    return "unknown_error"
+
+
 def collect_additional(previous: dict|None=None) -> tuple[list[dict],list[dict],list[str]]:
     previous=previous or {}
     prior={x.get("id"):x for x in previous.get("notices",[]) if isinstance(x,dict)}
@@ -222,12 +247,13 @@ def collect_additional(previous: dict|None=None) -> tuple[list[dict],list[dict],
         try:
             rows=parse_source(fetch_public_html(spec["url"]),spec)
             if not rows:
-                raise ValueError("No verified public article URLs in this source")
+                raise EmptySourceError("No verified public article URLs in this source")
             notices.extend(rows)
             sources.append({
                 "id":source_id,"name":spec["name"],"url":spec["url"],
                 "school":spec.get("school","浙江大学"),"department_id":spec["department_id"],
                 "department":spec.get("department",spec["name"]),"timezone":spec.get("timezone","Asia/Singapore"),
+                "critical":bool(spec.get("critical",True)),
                 "status":spec["status"],"note":spec["note"],
                 "count":len(rows),"last_checked_at":now,"last_success_at":now
             })
@@ -243,9 +269,11 @@ def collect_additional(previous: dict|None=None) -> tuple[list[dict],list[dict],
                 "id":source_id,"name":spec["name"],"url":spec["url"],
                 "school":spec.get("school","浙江大学"),"department_id":spec["department_id"],
                 "department":spec.get("department",spec["name"]),"timezone":spec.get("timezone","Asia/Singapore"),
+                "critical":bool(spec.get("critical",True)),
                 "status":"error","note":spec["note"],
                 "count":len(cached),"last_checked_at":now,
                 "last_success_at":next((s.get("last_success_at") for s in previous.get("sources",[]) if s.get("id")==source_id),None),
+                "last_error_code":failure_code(exc),
             })
             errors.append(source_id+": "+type(exc).__name__+": "+str(exc)[:120])
     return notices,sources,errors
