@@ -50,3 +50,25 @@ Local live run 2026-11-24 16:43 UTC: **105 notices / 9 sources / 0 errors**; 15 
 ## 2026-12-27 MIT OGE 403 boundary
 
 `oge.mit.edu/fellowships/` (plus the site homepage and sitemap) returned HTTP 403 with a Cloudflare challenge to the collector's plain public request. No bypass or request expansion was attempted; the five last-known-good OGE reference rows remain cached with `stale: true`, source `last_success_at: 2026-12-16T05:59:00Z` and `last_error_code: http_403`. The three partial international sources are now explicitly optional (`critical: false`): optional-source-only failure remains visible as `degraded` (`blocking: false`) without failing the core refresh/watchdog, while critical sources, unattributed errors, fatal anomalies and stale/missing receipts still fail closed. See [2026-12-27 evidence](../evidence/2026-12-27-single-source-degradation.md).
+
+## 2027-01-02 官方人工参考链接（只供人工查阅，不属于自动采集源）
+
+本轮只补充人工阅读入口；不改 collector、source registry、workflow、generated notices/health、stale/degraded 状态、schedule 或展示自动公告入口。原 `mit-oge-funding` 来源、五条 OGE 参考链接及 2026-12-27 403 说明保持原样。
+
+以下官方 URL 于 2027-01-02 UTC（新加坡 2027-01-02；洛杉矶 2027-01-02）只读核查为公开可达；均为常青参考页或项目入口，不承诺实时开放状态或截止日期，实际资格、申请时间与页面更新以官方原文为准。这些链接仅供人工查阅，不等于自动采集与再发布许可，也不把它们当作新的当前公告。
+
+### MIT Student Financial Services（SFS）官方资助参考页
+
+- [Graduate funding and aid](https://sfs.mit.edu/graduate-students/funding-and-aid/graduate-funding-and-aid/)：MIT 研究生资助类型与院系分散管理概览（RA/TA、fellowships、traineeships、scholarships、grants 等）；常青说明，无实时开放/截止信息。
+- [Departmental funding](https://sfs.mit.edu/graduate-students/funding-and-aid/departmental-funding/)：RA/TA、部门资助与 MIT Presidential Fellowships、OGE stipend awards、OGE fellowships 概览，并回链 OGE 页面。
+- [Outside fellowships and scholarships](https://sfs.mit.edu/graduate-students/funding-and-aid/outside-fellowships-scholarships/)：外部 fellowship/scholarship 概览，并回链 OGE 外部资助入口；国际学生/外部资助线索以原文为准。
+
+与现有五条 OGE 参考链接的关系：以上 SFS 页面可回链到其中 3 条——OGE Awards & Fellowships（Departmental funding）、Presidential Fellowships（Departmental funding）与 External Fellowships（Outside fellowships and scholarships）；Hugh Hampton Young Fellowship 暂缺同类可访问官方入口；NSF GRFP 见下方 NSF 官方页面。
+
+### National Science Foundation（NSF）官方 GRFP 入口
+
+- [NSF Graduate Research Fellowship Program（GRFP）项目页](https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program)：官方 funding opportunity、solicitation 链接与项目概览；常青项目页，更新日期和申请周期以 NSF 原文为准。
+- [NSF GRFP initiative 页面](https://www.nsf.gov/funding/initiatives/grfp)：官方项目入口；当前/下一周期的申请截止信息只在官方页面发布时生效，不在此复制可能过期的日期。
+- [NSF GRFP eligibility](https://www.nsf.gov/funding/initiatives/grfp/eligibility)：官方资格说明（如公民/国民/永久居民身份、早期全日制研究型 STEM 研究生等条件，以原文为准）。
+
+这些 NSF 页面补充第五条中的 NSF GRFP 官方入口（1 条），不替代 OGE 的其余校内/外部资助索引；不得把常青页面当成新公告或据此生成截止日期。SFS/NSF 的 robots 与公开可读性不等于内容开放许可；自动采集、长期监控与再发布许可均未在本节确认。人工查阅时请直接打开官方原文核对。
